@@ -1,0 +1,230 @@
+# REPLIT AGENT BUILD BRIEF: "MSME Saathi" — AI Business Co-Pilot for Indian MSMEs
+
+---
+
+## 1. APP OVERVIEW
+
+**App Name:** MSME Saathi ("Saathi" = companion/partner in Hindi)
+**One-line description:** An AI-powered conversational business co-pilot that gives Indian MSMEs instant access to financial insights, inventory management, sales forecasting, government scheme recommendations, and GST/compliance guidance — replacing the need for an expensive business consultant.
+
+**Core problem it solves:** MSMEs cannot afford professional consultants and struggle with fragmented information across finance, inventory, compliance, and government schemes. MSME Saathi consolidates all of this into one dashboard with an AI chat assistant that understands the business's actual data and gives personalized, real-time guidance.
+
+**Target user:** Owners/operators of small Indian businesses (kirana stores, small manufacturers, textile units, traders, service providers) who are not tech-savvy, have limited financial literacy, and need simple, actionable, vernacular-friendly guidance.
+
+---
+
+## 2. FULL FEATURE LIST
+
+### Core Features (Must-Have — build these first)
+1. **Onboarding & Business Profile Setup** — business name, type/industry, GST number (optional), state, annual turnover range, number of employees.
+2. **AI Chat Assistant ("Ask Saathi")** — conversational interface powered by an LLM, with full context of the user's business data (inventory, sales, finances). Answers questions like "Should I restock sarees this month?" or "What GST scheme applies to me?"
+3. **Dashboard / Command Center** — single-page overview with key metrics: revenue this month, cash flow, low-stock alerts, upcoming compliance deadlines, and 1–2 AI-generated "insight of the day" cards.
+4. **Inventory Management** — add/edit/delete products, track stock levels, set reorder thresholds, auto-flag low-stock items, view stock value.
+5. **Sales Tracking & Forecasting** — log daily/weekly sales (manual entry or CSV upload), visualize trends, AI-generated sales forecast for next 30 days using historical data patterns.
+6. **Financial Planning Module** — simple P&L view (income vs expenses), expense categorization, cash flow chart, AI-generated financial health score (0–100) with explanation.
+7. **Government Scheme Recommender** — questionnaire/profile-based matching engine that recommends relevant schemes (e.g., PMEGP, CGTMSE, MUDRA loans, Udyam registration benefits) from a curated mock database, with eligibility criteria and next steps.
+8. **GST & Compliance Tracker** — checklist/calendar of GST filing due dates (GSTR-1, GSTR-3B), reminders, and a simple AI-powered "explain this compliance term" helper.
+9. **Multi-language toggle** — UI text switch between English and Hindi (at minimum) to increase accessibility feel — huge judge-impress factor for an India-focused hackathon.
+
+### High-Impact / Judge-Impressing Features
+10. **AI Business Health Score** — single composite score (financial + inventory + compliance) shown prominently on dashboard with a radar/gauge chart.
+11. **Voice input for chat assistant** (Web Speech API) — lets non-typing users speak their query — big wow factor.
+12. **Smart Alerts/Notifications Feed** — auto-generated notifications: "Stock of Item X will run out in 5 days", "GSTR-3B due in 3 days", "Your profit margin dropped 12% this month."
+13. **Document/Invoice Scanner (Mock OCR)** — upload an invoice image, extract mock structured data (amount, vendor, date) to auto-log an expense.
+14. **Downloadable Reports** — generate a PDF/CSV summary report (financial + inventory snapshot) for bank loan applications.
+15. **Scheme Application Tracker** — kanban-style tracker (Interested → Applied → Approved) for government schemes the user is pursuing.
+
+### Nice-to-Have (only if time permits)
+16. Dark mode toggle.
+17. Comparison benchmarking ("businesses like yours typically spend X% on inventory").
+18. Gamified badges for completing profile/compliance tasks.
+19. Simple loan EMI calculator widget.
+
+---
+
+## 3. TECH STACK
+
+Keep this simple, fast to scaffold, and beginner-friendly for Replit Agent:
+
+- **Frontend:** React (Vite) + TypeScript + Tailwind CSS + shadcn/ui components
+- **Charts:** Recharts
+- **Icons:** lucide-react
+- **Backend:** Node.js + Express (REST API)
+- **Database:** SQLite via Drizzle ORM (or Replit's built-in PostgreSQL/Neon if available) — must be simple to seed with mock data
+- **AI/LLM Integration:** Anthropic API (Claude) via `@anthropic-ai/sdk` — used for the chat assistant, forecasting insights, scheme matching explanations, and health score reasoning. Use environment variable `ANTHROPIC_API_KEY` (Replit Secrets).
+- **Auth:** Simple email/password auth with sessions (no need for OAuth) — use `express-session` + bcrypt, or a mock single-user login for demo speed.
+- **State Management:** React Query (TanStack Query) for API data fetching/caching
+- **Routing:** React Router v6
+- **PDF Generation:** `jspdf` or `pdf-lib` for downloadable reports
+- **Voice Input:** Browser Web Speech API (no extra library needed)
+- **Deployment:** Runs natively on Replit (single repl, frontend + backend on same server, Express serves the built React app)
+
+---
+
+## 4. PAGES & USER FLOW
+
+1. **Landing Page (`/`)** — Hero section explaining MSME Saathi, "Get Started" CTA → Login/Signup. Include a short animated feature showcase.
+2. **Signup / Login (`/auth`)** — simple form. On first signup, redirect to Onboarding.
+3. **Onboarding Wizard (`/onboarding`)** — multi-step form (business name, industry, state, turnover, GST number). Saves profile, redirects to Dashboard.
+4. **Dashboard (`/dashboard`)** — main hub. Shows: business health score gauge, revenue/expense summary cards, low-stock alert widget, upcoming compliance deadline widget, AI insight-of-the-day card, quick-access nav to all modules.
+5. **Ask Saathi — AI Chat (`/chat`)** — full-screen chat UI with message history, suggested prompt chips ("How's my cash flow?", "Suggest a government scheme for me"), voice input mic button, persists chat history per user.
+6. **Inventory (`/inventory`)** — table/grid of products with stock levels, add/edit modal, low-stock badge, filter/search, stock value summary card.
+7. **Sales & Forecasting (`/sales`)** — sales entry form + CSV upload, line chart of historical sales, AI forecast chart (next 30 days, dashed projection line), forecast explanation text from AI.
+8. **Finance (`/finance`)** — P&L table, expense categorization pie chart, cash flow line chart, financial health score breakdown, "Add Expense/Income" modal.
+9. **Government Schemes (`/schemes`)** — filterable card grid of schemes matched to business profile, each card shows eligibility %, "View Details" modal with full criteria + apply link (mock), and "Track this scheme" button that adds to Scheme Tracker.
+10. **Scheme Tracker (`/schemes/tracker`)** — kanban board (Interested / Applied / Approved) — drag and drop.
+11. **Compliance & GST (`/compliance`)** — calendar view of filing deadlines, checklist of compliance tasks, "Explain this term" AI helper input.
+12. **Reports (`/reports`)** — button to generate/download PDF business summary report.
+13. **Settings / Profile (`/settings`)** — edit business profile, language toggle (English/Hindi), dark mode toggle, logout.
+
+**Navigation:** Persistent left sidebar (collapsible on mobile into bottom nav) with icons for Dashboard, Chat, Inventory, Sales, Finance, Schemes, Compliance, Reports, Settings. Top bar shows business name, health score badge, and notification bell (dropdown feed).
+
+---
+
+## 5. UI & DESIGN INSTRUCTIONS
+
+**Overall vibe:** Clean, modern, trustworthy fintech-meets-government-portal aesthetic — think a blend of a modern SaaS dashboard and India Stack simplicity. Should feel premium, not like a generic admin template.
+
+**Color scheme:**
+- Primary: Deep Indigo `#3730A3` (trust, professionalism)
+- Accent: Saffron/Amber `#F59E0B` (Indian identity, energy, CTAs)
+- Success/Growth: Emerald `#10B981`
+- Warning/Alerts: Rose `#F43F5E`
+- Background: Off-white `#FAFAFA` (light mode) / Slate `#0F172A` (dark mode)
+- Neutral text: Slate grays (`#1E293B`, `#64748B`)
+
+**Typography:**
+- Headings: "Poppins" (bold, rounded, friendly-but-professional)
+- Body: "Inter" (clean, highly readable)
+- Numbers/data: "Inter" with tabular-nums for financial figures
+
+**Layout style:**
+- Card-based dashboard with generous whitespace and soft shadows (`shadow-md`, rounded-2xl corners)
+- Sidebar navigation (fixed, 240px, collapsible), sticky top bar
+- Use gradient accent backgrounds sparingly (e.g., hero section, health score card) — indigo-to-purple gradient
+- Consistent 8px spacing grid
+
+**Key UI components/animations:**
+- Animated circular gauge for Business Health Score (0–100, color-coded red/amber/green)
+- Chat bubbles with typing indicator animation (three bouncing dots) while AI responds
+- Smooth page transitions (fade/slide) using Framer Motion
+- Skeleton loaders for all data-fetching states (never blank screens)
+- Toast notifications (shadcn `sonner` or `use-toast`) for actions like "Product added", "Report downloaded"
+- Micro-interactions: hover-lift on cards, button press scale-down
+- Empty states with friendly illustrations/icons and clear CTAs (e.g., "No products yet — Add your first item")
+- Use `lucide-react` icons consistently throughout (Package, TrendingUp, FileText, MessageCircle, Bell, etc.)
+
+Must look polished and complete out of the box — no placeholder gray boxes, no Lorem Ipsum in the final build (use realistic mock data everywhere).
+
+---
+
+## 6. DATA & APIS
+
+### Data Models (Schema)
+
+```
+User
+- id, email, passwordHash, businessName, industry, state, turnoverRange,
+  gstNumber, employeeCount, preferredLanguage, createdAt
+
+Product (Inventory)
+- id, userId, name, category, sku, currentStock, reorderThreshold,
+  unitPrice, unitCost, lastRestockedAt
+
+SalesRecord
+- id, userId, productId (nullable), date, amount, quantity, category
+
+Expense
+- id, userId, date, category (Rent/Salaries/Raw Materials/Utilities/Other),
+  amount, description, source ("manual" | "scanned")
+
+Income
+- id, userId, date, amount, source, description
+
+Scheme
+- id, name, description, category (Loan/Subsidy/Tax Benefit/Training),
+  eligibilityCriteria (JSON: industry, turnoverMax, state, employeeMax),
+  benefitAmount, applicationLink, issuingBody
+
+SchemeTracker
+- id, userId, schemeId, status ("interested"|"applied"|"approved"), updatedAt
+
+ComplianceTask
+- id, userId, title, dueDate, status ("pending"|"completed"), type (GST/Tax/Registration)
+
+ChatMessage
+- id, userId, role ("user"|"assistant"), content, createdAt
+
+Notification
+- id, userId, message, type (alert/info/success), read (bool), createdAt
+```
+
+### APIs to Integrate
+
+1. **Anthropic API (Claude)** — `https://api.anthropic.com/v1/messages` — used server-side (never expose key to frontend) for:
+   - Chat assistant responses (pass business context: recent sales, inventory, finance summary as system prompt context)
+   - Sales forecast narrative explanation
+   - Scheme eligibility explanation
+   - Financial health score reasoning
+   - "Explain this compliance term" helper
+   Model: `claude-sonnet-4-5` (or latest available), max_tokens 1024, use system prompt to define the "MSME business consultant" persona.
+
+2. **No other live external APIs required** for the hackathon prototype — to keep things fast, reliable, and demo-safe, use a **mock/seeded government schemes database** (JSON, hardcoded in the backend) instead of live scraping. This avoids API rate limits/downtime risk during judging.
+
+   *(Optional stretch, only if time allows):* Data.gov.in API for MSME-related datasets — but do NOT depend on this for core functionality since access requires an API key with approval delay.
+
+### Mock/Seed Data to Pre-populate
+
+- **1 demo user account**: `demo@msmesaathi.in` / `demo1234`, business = "Sharma Textiles", industry = Textiles, state = Maharashtra, turnover = ₹40L–₹1Cr.
+- **12–15 sample products** (e.g., Cotton Saree, Silk Dupatta, Printed Kurta) with varying stock levels, some intentionally below reorder threshold to trigger alerts.
+- **6 months of sales history** (randomized but trending realistically, with seasonal spikes e.g., festival months) to power the forecast chart.
+- **6 months of expense/income records** across categories (Rent, Raw Materials, Salaries, Utilities, Marketing).
+- **10–12 government schemes** in the mock database, covering real well-known ones: PM Vishwakarma, PMEGP, CGTMSE, Udyam Registration benefits, MUDRA Loan (Shishu/Kishor/Tarun), Stand-Up India, ZED Certification Scheme, Credit Linked Capital Subsidy Scheme (CLCSS), state-level textile subsidy (example). Include realistic eligibility criteria.
+- **5–6 compliance tasks** with due dates spread across the current and next month (GSTR-1, GSTR-3B, Udyam renewal, ITR filing reminder).
+- **A handful of pre-seeded notifications** so the notification bell isn't empty on first login.
+
+---
+
+## 7. STEP-BY-STEP BUILD INSTRUCTIONS FOR REPLIT AGENT
+
+Follow these steps sequentially. Do not skip ahead — build and verify each layer before moving to the next.
+
+**Step 1 — Project Scaffolding**
+Create a single Replit project with a Node.js + Express backend serving a React (Vite + TypeScript) frontend. Set up the folder structure: `/client` (React app), `/server` (Express API), `/shared` (shared TypeScript types/schema). Configure Vite dev server to proxy `/api` requests to Express during development, and configure Express to serve the built `client/dist` in production.
+
+**Step 2 — Install Dependencies**
+Install: `react`, `react-dom`, `react-router-dom`, `@tanstack/react-query`, `tailwindcss`, `shadcn/ui` (init via CLI), `lucide-react`, `recharts`, `framer-motion`, `jspdf`, `@anthropic-ai/sdk`, `express`, `express-session`, `bcrypt`, `drizzle-orm`, `better-sqlite3` (or Neon/Postgres driver if using Replit's built-in DB), `zod` for validation.
+
+**Step 3 — Database Setup**
+Define the schema exactly as specified in Section 6 using Drizzle ORM. Create migration/init script. Write a `seed.ts` script that populates all mock data described in Section 6 (demo user, products, sales history, expenses, schemes, compliance tasks, notifications). Run the seed script on first startup if the DB is empty.
+
+**Step 4 — Auth**
+Build `/api/auth/signup` and `/api/auth/login` endpoints with bcrypt password hashing and express-session cookies. Build middleware to protect all `/api/*` routes except auth routes. On the frontend, build the Login/Signup page and an auth context/provider that redirects unauthenticated users to `/auth`.
+
+**Step 5 — Core Backend REST APIs**
+Build full CRUD REST endpoints for: `/api/products`, `/api/sales`, `/api/expenses`, `/api/income`, `/api/schemes` (read + filter by profile match), `/api/scheme-tracker`, `/api/compliance-tasks`, `/api/notifications`. Also build `/api/dashboard-summary` that aggregates health score inputs, low-stock count, upcoming deadlines, and revenue totals in one call.
+
+**Step 6 — AI Integration Layer**
+Build `/api/chat` endpoint: receives user message, fetches the user's current business context (recent sales summary, inventory alerts, financial snapshot) from the DB, constructs a system prompt establishing Claude as "Saathi, an expert MSME business consultant for Indian small businesses," and calls the Anthropic API. Store the conversation in `ChatMessage` table. Also build `/api/insights/forecast`, `/api/insights/health-score`, `/api/insights/scheme-match-explain`, and `/api/insights/explain-term` — each a focused Claude API call with a tailored system prompt and the relevant business data injected.
+
+**Step 7 — Frontend Shell & Navigation**
+Build the persistent sidebar layout, top bar (business name, health score badge, notification bell), and React Router routes for all 13 pages listed in Section 4. Wire up React Query for all data fetching with loading/skeleton states and error handling.
+
+**Step 8 — Build Each Page in This Order**
+1. Landing Page → 2. Auth pages → 3. Onboarding wizard → 4. Dashboard (with health score gauge, summary cards, alerts, AI insight card) → 5. Chat page (with voice input, typing indicator, suggested prompts) → 6. Inventory page (table, add/edit modal, low-stock badges) → 7. Sales & Forecasting page (entry form, historical chart, AI forecast chart+explanation) → 8. Finance page (P&L, pie chart, cash flow chart, health breakdown) → 9. Schemes page (card grid, filters, detail modal) → 10. Scheme Tracker (kanban with drag-drop) → 11. Compliance page (calendar + checklist + term explainer) → 12. Reports page (PDF generation button) → 13. Settings page (profile edit, language toggle, dark mode).
+
+**Step 9 — Apply Design System**
+Apply the color scheme, typography (Poppins + Inter via Google Fonts), spacing, card styles, and animations exactly as specified in Section 5 consistently across every page. Add Framer Motion page-transition wrapper. Add toast notifications for all create/update/delete actions.
+
+**Step 10 — Polish Pass**
+Ensure every list/table has a proper empty state. Ensure every async action has a loading state (skeletons, not blank screens or spinners-only). Test the full user flow end-to-end: signup → onboarding → dashboard → every module → chat. Verify mobile responsiveness (sidebar collapses to bottom nav below 768px).
+
+**Step 11 — Language Toggle**
+Implement a simple i18n approach (a JSON dictionary for English and Hindi UI strings, a React context for current language, and a toggle in Settings/top bar) covering at least navigation labels, page titles, and button text.
+
+**Step 12 — Final QA & Demo Readiness**
+Confirm the demo account (`demo@msmesaathi.in` / `demo1234`) logs in directly to a fully populated dashboard with realistic data, working charts, a functional AI chat, and no console errors. Confirm the Anthropic API key is read from Replit Secrets (`ANTHROPIC_API_KEY`) and never hardcoded or exposed to the client bundle.
+
+---
+
+**End of Brief.**
